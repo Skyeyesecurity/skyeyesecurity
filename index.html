@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Eye Security - Quotation Maker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #eef2f7;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        /* left form */
+        
+        .form-box {
+            flex: 1.2;
+            min-width: 300px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+        /* right preview */
+        
+        .preview-box {
+            flex: 1.5;
+            min-width: 400px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+        /* logo area */
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #e9edf2;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            background: #0a2f44;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffcd7e;
+            font-size: 34px;
+        }
+        
+        .company h2 {
+            font-size: 1.6rem;
+            color: #0a2f44;
+        }
+        
+        .company p {
+            font-size: 0.8rem;
+            color: #2c5a7a;
+            margin-top: 5px;
+        }
+        
+        .section {
+            margin-top: 24px;
+        }
+        
+        .section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #1e4a6e;
+            border-left: 4px solid #ff9f4a;
+            padding-left: 12px;
+        }
+        
+        .input-group {
+            margin-bottom: 14px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4a627a;
+            margin-bottom: 5px;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cfdfed;
+            border-radius: 16px;
+            font-size: 0.9rem;
+        }
+        
+        .item-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            background: #fafcff;
+            padding: 10px;
+            border-radius: 20px;
+        }
+        
+        .item-row input {
+            flex: 2;
+            min-width: 120px;
+        }
+        
+        .item-row input.qty,
+        .item-row input.price {
+            flex: 1;
+            min-width: 80px;
+        }
+        
+        .item-total {
+            background: #eef2fa;
+            padding: 10px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 85px;
+            text-align: center;
+        }
+        
+        .remove-btn {
+            background: #ffe6e6;
+            border: none;
+            padding: 0 14px;
+            border-radius: 40px;
+            color: #b91c1c;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .add-btn {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 8px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .total-bar {
+            background: #f0f4fa;
+            padding: 12px 16px;
+            border-radius: 28px;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .preview-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .preview-header {
+            background: #0f2b3d;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .preview-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .preview-logo span {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .preview-meta {
+            background: #fff7ef;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+        
+        .client-info {
+            padding: 16px 20px;
+            background: #fefaf5;
+            border-bottom: 1px solid #eee;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th,
+        td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #ecf3f9;
+        }
+        
+        th {
+            background: #f8fafd;
+        }
+        
+        .grand-total {
+            text-align: right;
+            padding: 16px 20px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: #fffbf5;
+            border-top: 2px dashed #ffcd94;
+        }
+        
+        .signature {
+            padding: 16px 20px;
+            text-align: right;
+            font-size: 0.75rem;
+            border-top: 1px solid #eaeef4;
+        }
+        
+        .action-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        
+        .print-btn {
+            background: #ffedd5;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        
+        .reset-btn {
+            background: #eef2fa;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+        }
+        
+        @media (max-width: 700px) {
+            .form-box,
+            .preview-box {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- LEFT: FORM SECTION -->
+        <div class="form-box">
+            <div class="logo-area">
+                <div class="logo-img">
+                    <i class="fas fa-shield-haltered"></i>
+                </div>
+                <div class="company">
+                    <h2>Sky Eye Security</h2>
+                    <p><strong>Riyaz</strong> | 📞 8861324207 | ✉️ skyeyesecurity2025@gmail.com</p>
+                    <p>📍 Bangalore, India</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>📋 Client Details</h3>
+                <div class="input-group">
+                    <label>Client Name</label>
+                    <input type="text" id="clientName" value="Apex Solutions">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="clientEmail" value="contact@apex.com">
+                </div>
+                <div class="input-group">
+                    <label>Phone</label>
+                    <input type="text" id="clientPhone" value="+91 9876543210">
+                </div>
+                <div class="input-group">
+                    <label>Address / Site</label>
+                    <textarea id="clientAddress" rows="2">Bangalore, Electronic City</textarea>
+                </div>
+                <div class="input-group">
+                    <label>Quote Date</label>
+                    <input type="date" id="quoteDate" value="2026-06-11">
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>🛒 Products / Services</h3>
+                <div id="itemsWrapper"></div>
+                <button id="addItemButton" class="add-btn">➕ Add Line Item</button>
+            </div>
+
+            <div class="section">
+                <h3>📝 Terms & Notes</h3>
+                <textarea id="terms" rows="2">Valid for 30 days. 18% GST applicable. Thanks for your business!</textarea>
+            </div>
+
+            <div class="total-bar" id="totalAmountBar">Total: ₹0.00</div>
+            <button id="refreshPreview" style="width:100%; background:#2c7da0; color:white; border:none; padding:12px; border-radius:40px; font-weight:bold;">⟳ Refresh Preview</button>
+        </div>
+
+        <!-- RIGHT: PREVIEW & QUOTATION -->
+        <div class="preview-box">
+            <div class="preview-card" id="quotePreviewCard">
+                <div class="preview-header">
+                    <div class="preview-logo">
+                        <i class="fas fa-shield-haltered" style="font-size:28px;"></i>
+                        <span>SKY EYE SECURITY</span>
+                    </div>
+                    <div style="font-weight:bold; font-size:1.4rem;">QUOTATION</div>
+                </div>
+                <div class="preview-meta">
+                    <span>📄 Quote ID: #SQ-2025-01</span>
+                    <span>📅 Date: <span id="previewDateVal">2026-06-11</span></span>
+                </div>
+                <div class="client-info" id="previewClientInfo"></div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Unit Price (₹)</th>
+                            <th>Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewItemsTable"></tbody>
+                </table>
+                <div class="grand-total" id="previewTotal">Total: ₹0.00</div>
+                <div class="signature">
+                    <i class="fas fa-hand-peace"></i> For Sky Eye Security<br>
+                    <strong>Riyaz</strong> (Authorized)<br> 📞 8861324207 ✉️ skyeyesecurity2025@gmail.com
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button id="printQuoteBtn" class="print-btn">🖨️ Print / PDF</button>
+                <button id="resetDemoBtn" class="reset-btn">⟳ Reset Demo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <script>
+        // ---------- DATA MODEL ----------
+        let itemsArray = [{
+            id: "item1",
+            name: "4MP CCTV Bullet Camera",
+            qty: 4,
+            price: 2850
+        }, {
+            id: "item2",
+            name: "8 Channel DVR + 1TB HDD",
+            qty: 1,
+            price: 12500
+        }, {
+            id: "item3",
+            name: "Installation & Cabling",
+            qty: 1,
+            price: 4500
+        }];
+
+        // Helper: escape HTML
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // Render the dynamic item rows in the left panel
+        function renderItemRows() {
+            const wrapper = document.getElementById('itemsWrapper');
+            if (!wrapper) return;
+            wrapper.innerHTML = '';
+            itemsArray.forEach((item, index) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'item-row';
+                rowDiv.setAttribute('data-id', item.id);
+                const totalVal = item.qty * item.price;
+                rowDiv.innerHTML = `
+        <input type="text" class="item-name" value="${escapeHtml(item.name)}" placeholder="Item name">
+        <input type="number" class="item-qty" value="${item.qty}" step="1" min="1" style="width:90px">
+        <input type="number" class="item-price" value="${item.price}" step="100" min="0" style="width:110px">
+        <span class="item-total">₹${totalVal.toFixed(2)}</span>
+        <button class="remove-btn" data-id="${item.id}">✖</button>
+      `;
+                wrapper.appendChild(rowDiv);
+
+                // bind inputs
+                const nameInput = rowDiv.querySelector('.item-name');
+                const qtyInput = rowDiv.querySelector('.item-qty');
+                const priceInput = rowDiv.querySelector('.item-price');
+                const totalSpan = rowDiv.querySelector('.item-total');
+                const removeButton = rowDiv.querySelector('.remove-btn');
+
+                function updateItemFromRow() {
+                    item.name = nameInput.value;
+                    item.qty = parseFloat(qtyInput.value) || 0;
+                    item.price = parseFloat(priceInput.value) || 0;
+                    const newTotal = item.qty * item.price;
+                    totalSpan.innerText = `₹${newTotal.toFixed(2)}`;
+                    updateLeftTotal();
+                    updatePreview();
+                }
+
+                nameInput.addEventListener('input', updateItemFromRow);
+                qtyInput.addEventListener('input', updateItemFromRow);
+                priceInput.addEventListener('input', updateItemFromRow);
+
+                removeButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const indexToRemove = itemsArray.findIndex(i => i.id === item.id);
+                    if (indexToRemove !== -1) itemsArray.splice(indexToRemove, 1);
+                    renderItemRows(); // re-render
+                    updateLeftTotal();
+                    updatePreview();
+                });
+            });
+            updateLeftTotal();
+        }
+
+        // Update left panel total
+        function updateLeftTotal() {
+            let total = itemsArray.reduce((sum, i) => sum + (i.qty * i.price), 0);
+            document.getElementById('totalAmountBar').innerHTML = `Total: ₹${total.toFixed(2)}`;
+        }
+
+        // Update the right side preview completely
+        function updatePreview() {
+            // get client info
+            const clientName = document.getElementById('clientName').value.trim() || "Not specified";
+            const clientEmail = document.getElementById('clientEmail').value.trim();
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+            const clientAddr = document.getElementById('clientAddress').value.trim();
+            const quoteDate = document.getElementById('quoteDate').value;
+            const termsText = document.getElementById('terms').value;
+
+            document.getElementById('previewDateVal').innerText = quoteDate;
+            const clientPreviewDiv = document.getElementById('previewClientInfo');
+            clientPreviewDiv.innerHTML = `
+      <strong><i class="fas fa-user"></i> Client:</strong> ${escapeHtml(clientName)}<br>
+      <i class="fas fa-envelope"></i> ${escapeHtml(clientEmail)} &nbsp;|&nbsp; <i class="fas fa-phone"></i> ${escapeHtml(clientPhone)}<br>
+      <i class="fas fa-map-marker-alt"></i> ${escapeHtml(clientAddr)}
+    `;
+
+            // generate table rows
+            const tableBody = document.getElementById('previewItemsTable');
+            if (!itemsArray.length) {
+                tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No items added. Click "Add Line Item"</td></tr>';
+                document.getElementById('previewTotal').innerHTML = `Total: ₹0.00<br><span style="font-size:0.7rem;">${escapeHtml(termsText)}</span>`;
+                return;
+            }
+            let grand = 0;
+            let rowsHtml = '';
+            itemsArray.forEach(it => {
+                const amt = it.qty * it.price;
+                grand += amt;
+                rowsHtml += `<tr>
+        <td>${escapeHtml(it.name)}</td>
+        <td style="text-align:center">${it.qty}</td>
+        <td style="text-align:right">₹${it.price.toFixed(2)}</td>
+        <td style="text-align:right">₹${amt.toFixed(2)}</td>
+      </tr>`;
+            });
+            tableBody.innerHTML = rowsHtml;
+            document.getElementById('previewTotal').innerHTML = `Total Amount: ₹${grand.toFixed(2)}<br><span style="font-size:0.7rem; font-weight:normal;">${escapeHtml(termsText)}</span>`;
+        }
+
+        // Add new item function (the button that was not working before - FIXED)
+        function addNewItem() {
+            const newId = 'item_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+            itemsArray.push({
+                id: newId,
+                name: 'New Security Device',
+                qty: 1,
+                price: 1999
+            });
+            renderItemRows(); // refresh left side list
+            updatePreview(); // refresh right side
+        }
+
+        // Reset to demo data
+        function resetDemo() {
+            itemsArray = [{
+                id: "demo1",
+                name: "AI Smart CCTV Camera (4MP)",
+                qty: 5,
+                price: 3450
+            }, {
+                id: "demo2",
+                name: "16 Channel NVR + 2TB",
+                qty: 1,
+                price: 24500
+            }, {
+                id: "demo3",
+                name: "Annual Maintenance Contract",
+                qty: 1,
+                price: 12000
+            }, {
+                id: "demo4",
+                name: "Smart Door Sensor Kit",
+                qty: 3,
+                price: 1890
+            }];
+            document.getElementById('clientName').value = 'Elite Tech Solutions';
+            document.getElementById('clientEmail').value = 'billing@elitetech.in';
+            document.getElementById('clientPhone').value = '+91 9988776655';
+            document.getElementById('clientAddress').value = '#42, Brigade Road, Bangalore - 560001';
+            document.getElementById('quoteDate').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('terms').value = 'Quote valid for 30 days. 5% discount on advance payment. GST extra.';
+            renderItemRows();
+            updatePreview();
+        }
+
+        // Print function
+        function printQuote() {
+            const originalTitle = document.title;
+            document.title = "SkyEye_Quotation";
+            const printContent = document.getElementById('quotePreviewCard').cloneNode(true);
+            const style = document.createElement('style');
+            style.textContent = `body { padding: 20px; font-family: sans-serif; } .action-buttons, .print-btn, .reset-btn { display: none; }`;
+            const win = window.open('', '_blank');
+            if (!win) {
+                alert("Allow popup to print.");
+                return;
+            }
+            win.document.write(`<!DOCTYPE html><html><head><title>Sky Eye Security Quotation</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"><style>${style.textContent}</style></head><body>`);
+            win.document.write(printContent.outerHTML);
+            win.document.write('<div style="text-align:center; margin-top:20px;">Sky Eye Security | Riyaz | 8861324207</div>');
+            win.document.write('</body></html>');
+            win.document.close();
+            win.print();
+            document.title = originalTitle;
+        }
+
+        // ---------- ATTACH EVENT LISTENERS (ensure they work) ----------
+        document.getElementById('addItemButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            addNewItem();
+        });
+        document.getElementById('refreshPreview').addEventListener('click', function(e) {
+            e.preventDefault();
+            updatePreview();
+        });
+        document.getElementById('printQuoteBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            printQuote();
+        });
+        document.getElementById('resetDemoBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            resetDemo();
+        });
+
+        // Live update for client fields and terms
+        const liveFields = ['clientName', 'clientEmail', 'clientPhone', 'clientAddress', 'quoteDate', 'terms'];
+        liveFields.forEach(fieldId => {
+            const el = document.getElementById(fieldId);
+            if (el) el.addEventListener('input', updatePreview);
+        });
+        document.getElementById('quoteDate').addEventListener('change', updatePreview);
+
+        // Initialize everything
+        renderItemRows();
+        updatePreview();
+    </script>
+</body>
+
+</html>
